@@ -1,308 +1,73 @@
-# Solar PV Power Generation Analysis and Predictive Modeling
+# Solar PV Generation Analysis and Prediction
 
-A data analysis and machine learning project focused on analyzing solar power generation data and predicting AC power output using environmental and time-based features.
+A Python project exploring solar generation data and comparing regression models for predicting inverter AC power from weather and time features.
 
-The project is developed in multiple stages, starting with exploratory data analysis and continuing with machine learning-based power prediction.
+## Questions explored
 
----
+- How does average AC power vary by hour?
+- How are irradiation and temperature associated with AC power?
+- How do average outputs differ across inverter sources?
+- How do Linear Regression and Random Forest compare on a held-out split?
 
-## Project Overview
+## Results reported by the project
 
-Solar power generation is affected by several factors, including solar irradiation, temperature, time of day, and seasonal changes.
+The analysis reports 68,774 merged observations and these model metrics:
 
-In this project, solar power generation data and weather data are analyzed to:
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Linear Regression | 26.33 | 55.36 | 0.9801 |
+| Random Forest | 16.37 | 45.67 | 0.9865 |
 
-* Explore solar power generation patterns
-* Analyze the relationship between environmental conditions and AC power
-* Compare inverter-level power generation
-* Build machine learning models for AC power prediction
-* Evaluate and compare different regression models
+These are the results recorded for the current experiment, not a guarantee of performance on new plants or future time periods. The code uses a shuffled 80/20 train-test split with `random_state=42`; because nearby timestamps can appear in both sets, this evaluation may overstate performance for forecasting. A chronological or plant-based split would be a stronger next validation step.
 
-The project is organized into three stages:
+## Analysis figures
 
-* **Stage 1:** Data Analysis
-* **Stage 2:** Machine Learning Prediction
-* **Stage 3:** Advanced PV Analysis
+![Daily generation profile](figures/daily_generation_profile.png)
 
----
+![Irradiation and AC power](figures/irradiation_vs_ac_power.png)
+
+More plots are available in [figures/](figures/), including temperature relationships and inverter comparison.
 
 ## Dataset
 
+The source data is the [Solar Power Generation Data dataset on Kaggle](https://www.kaggle.com/datasets/anikannal/solar-power-generation-data). The CSV files are not included in this repository. Download the source files and place them at:
 
-The dataset used in this project is publicly available on Kaggle.
+- `data/Generation.csv`
+- `data/Weather.csv`
 
-Due to repository size and data management considerations, the original CSV files are not included in this repository.
+The script expects the dataset columns shown in the source data, including timestamps, plant identifiers, generation measurements, and weather measurements.
 
-**Dataset source:** [Solar Power Generation Data – Kaggle](https://www.kaggle.com/datasets/anikannal/solar-power-generation-data)
+## Run the analysis
 
-Download the dataset and place the CSV files in the `data/` directory before running the analysis scripts.
+Requires Python and the packages listed in [requirements.txt](requirements.txt).
 
-### Generation Data
-
-The Generation dataset contains approximately 68,000 observations and includes:
-
-* `DATE_TIME`
-* `PLANT_ID`
-* `SOURCE_KEY`
-* `DC_POWER`
-* `AC_POWER`
-* `DAILY_YIELD`
-* `TOTAL_YIELD`
-
-### Weather Data
-
-The Weather dataset contains environmental measurements including:
-
-* `DATE_TIME`
-* `PLANT_ID`
-* `SOURCE_KEY`
-* `AMBIENT_TEMPERATURE`
-* `MODULE_TEMPERATURE`
-* `IRRADIATION`
-
----
-
-## Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Scikit-learn
-* VS Code
-* Git & GitHub
-
----
-
-# Stage 1 - Data Analysis
-
-## 1. Data Preprocessing
-
-The first stage focuses on preparing and understanding the datasets.
-
-The following operations were performed:
-
-* Loading the Generation and Weather datasets
-* Inspecting dataset dimensions and data types
-* Converting timestamp columns into datetime format
-* Extracting time-related information
-* Merging Generation and Weather data
-* Checking missing values
-* Checking statistical distributions
-* Investigating abnormal and zero-power observations
-
-The two datasets were merged using `DATE_TIME` and `PLANT_ID`.
-
-After merging, the resulting dataset contained:
-
-* **68,774 observations**
-* **13 variables**
-
-No missing values were found in the merged dataset.
-
----
-
-## 2. Daily Power Generation Profile
-
-The daily generation profile was analyzed to observe how solar power production changes throughout the day.
-
-The analysis shows the expected daily pattern of solar generation, with power production increasing after sunrise, reaching higher levels during daylight hours, and decreasing toward sunset.
-
----
-
-## 3. Solar Irradiation vs AC Power
-
-The relationship between solar irradiation and AC power was analyzed using correlation.
-
-The Pearson correlation coefficient was:
-
-**r = 0.989**
-
-This indicates a very strong positive relationship between solar irradiation and AC power in this dataset.
-
----
-
-## 4. Temperature Analysis
-
-The relationship between temperature measurements and AC power was also investigated.
-
-The observed correlations with AC power were approximately:
-
-| Variable            | Correlation with AC Power |
-| ------------------- | ------------------------: |
-| Ambient Temperature |                      0.72 |
-| Module Temperature  |                      0.95 |
-| Solar Irradiation   |                     0.989 |
-
-Solar irradiation showed the strongest relationship with AC power among these variables.
-
----
-
-## 5. Inverter Analysis
-
-Average AC power was compared between different inverter sources using the `SOURCE_KEY` variable.
-
-This analysis was used to observe differences in power generation between inverter sources.
-
-The differences were not directly interpreted as inverter efficiency because power output can also be affected by operating conditions and environmental factors.
-
----
-
-# Stage 2 - Machine Learning Prediction
-
-The second stage focuses on predicting AC power generation using machine learning.
-
-## 1. Feature Engineering
-
-Additional time-based features were extracted from the timestamp:
-
-* `MONTH`
-* `DAY_OF_YEAR`
-* `HOUR`
-
-These features were combined with environmental measurements to predict `AC_POWER`.
-
-The input features used by the models were:
-
-* `AMBIENT_TEMPERATURE`
-* `MODULE_TEMPERATURE`
-* `IRRADIATION`
-* `MONTH`
-* `DAY_OF_YEAR`
-* `HOUR`
-
-The target variable was:
-
-* `AC_POWER`
-
----
-
-## 2. Train-Test Split
-
-The dataset was divided into training and testing sets.
-
-* **80%** of the data was used for training
-* **20%** was used for testing
-* `random_state = 42`
-
-The resulting dataset sizes were:
-
-* Training set: **55,019 observations**
-* Test set: **13,755 observations**
-
----
-
-## 3. Linear Regression
-
-A Linear Regression model was trained to predict AC power.
-
-The model was evaluated using:
-
-* Mean Absolute Error (MAE)
-* Root Mean Squared Error (RMSE)
-* R² score
-
----
-
-## 4. Random Forest Regression
-
-A Random Forest Regression model was also trained.
-
-The model was configured with:
-
-* `n_estimators = 100`
-* `random_state = 42`
-* `n_jobs = -1`
-
-Random Forest was evaluated using the same metrics as Linear Regression.
-
----
-
-## 5. Model Evaluation
-
-The two models were evaluated on the same test dataset.
-
-| Model             |   MAE |  RMSE |     R² |
-| ----------------- | ----: | ----: | -----: |
-| Linear Regression | 26.33 | 55.36 | 0.9801 |
-| Random Forest     | 16.37 | 45.67 | 0.9865 |
-
-### Evaluation Metrics
-
-**MAE (Mean Absolute Error)** measures the average absolute difference between actual and predicted values.
-
-**RMSE (Root Mean Squared Error)** measures prediction error while giving greater weight to larger errors.
-
-**R² (R-squared)** indicates how much of the variation in the target variable is explained by the model.
-
-For this dataset and test split, Random Forest produced lower MAE and RMSE values and a higher R² value than Linear Regression.
-
----
-
-# Stage 3 - Advanced PV Analysis
-
-Stage 3 is planned as a future extension of the project.
-
-Planned features include:
-
-* Anomaly detection
-* Inverter performance analysis
-* Weather-based power analysis
-* Real-time prediction
-* Dashboard development
-* Operational insights
-
----
-
-## Project Structure
-
-```text
-solar-power-generation-analysis/
-│
-├── figures/
-│   ├── daily_generation_profile.png
-│   ├── irradiation_vs_ac_power.png
-│   ├── module_temperature_vs_ac_power.png
-│   ├── ambient_temperature_vs_ac_power.png
-│   └── inverter_comparison.png
-│
-├── src/
-│   └── analysis.py
-│
-├── .gitignore
-│ 
-├── README.md
-└── requirements.txt
+```bash
+python -m venv .venv
 ```
 
----
+Activate the virtual environment, then install dependencies and run:
 
-## Project Status
+```bash
+python -m pip install -r requirements.txt
+python src/analysis.py
+```
 
-### Stage 1 - Data Analysis: Completed
+Run from the repository root. The script reads the two CSV files from `data/` and writes plots into `figures/`.
 
-* Data cleaning and preprocessing
-* Exploratory data analysis
-* Solar irradiation and AC power analysis
-* Temperature analysis
-* Inverter-level analysis
+## Methods
 
-### Stage 2 - Machine Learning Prediction: Completed
+- Pandas and NumPy for data preparation and analysis
+- Matplotlib for plots
+- Scikit-learn for Linear Regression, Random Forest, and MAE/RMSE/R² evaluation
+- Timestamp-derived month, day-of-year, and hour features
 
-* Feature engineering
-* Train-test split
-* Linear Regression
-* Random Forest Regression
-* AC power prediction
-* Model evaluation using MAE, RMSE and R²
-* Model comparison
+The inverter comparison is descriptive; average AC output alone does not establish inverter efficiency because operating conditions and system characteristics also affect output.
 
-### Stage 3 - Advanced PV Analysis: Planned
+## Project status
 
-* Anomaly detection
-* Inverter performance analysis
-* Weather-based analysis
-* Real-time prediction
-* Dashboard
-* Operational insights
+The exploratory analysis and baseline model comparison are implemented in [src/analysis.py](src/analysis.py). Advanced PV analysis, anomaly detection, and dashboard work remain future extensions.
+
+## Author
+
+**Evin Nisa Terat** · Electrical and Electronics Engineering
 
