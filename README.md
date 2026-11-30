@@ -98,6 +98,57 @@ python src/anomaly_detection.py --data-dir data_synthetic_demo --generation SYNT
 
 Synthetic data is only for checking the pipeline. Results from it say nothing about real photovoltaic system behavior.
 
+### Recorded run on the provided dataset
+
+The following results were reported from one run using `Generation.csv` and `Weather.csv`. The source CSV files are not stored in this repository.
+
+**Data coverage:** 68,774 valid merged records from 22 inverters, covering 2020-05-15 through 2020-06-17. The input files contained 68,778 generation rows and 3,182 weather rows. No duplicates, missing values, or negative power/irradiance measurements were removed. No records had AC power more than 5% above DC power. The maximum irradiation value was 1.222; confirm the dataset's unit before interpreting thresholds physically.
+
+#### A. Zero AC power with positive irradiation
+
+There were 31,951 zero-AC records (46.46% of all records). Of these, 1,553 also had irradiation above zero. Every one of those 1,553 records had zero DC power. Only 63 remained at irradiation `>= 0.10`, or 0.21% of records at that threshold.
+
+| Irradiation threshold | Records at threshold | Zero AC records | Share |
+| --- | ---: | ---: | ---: |
+| > 0 | 38,376 | 1,553 | 4.05% |
+| >= 0.02 | 35,428 | 77 | 0.22% |
+| >= 0.05 | 33,266 | 63 | 0.19% |
+| >= 0.10 | 30,718 | 63 | 0.21% |
+| >= 0.20 | 26,590 | 63 | 0.24% |
+
+At irradiation `>= 0.10`, the 63 records were classified as 45 isolated and 18 partial events, with no plant-wide events. At irradiation > 0, the corresponding counts were 59 isolated, 56 partial, and 1,438 plant-wide. These classifications describe simultaneous records; they do not identify causes.
+
+#### B. Sudden AC power drops
+
+With a 30% drop threshold and at most 10% irradiation change between consecutive 15-minute samples, 96 records were flagged (0.313% of daytime records). Nine dropped to zero AC power; all nine overlapped with the strict zero-power rule. The median relative drop was 37.2%. Scope counts were 51 isolated, 28 partial, and 17 plant-wide.
+
+| Drop threshold | Records flagged | Share of daytime records |
+| --- | ---: | ---: |
+| >= 20% | 253 | 0.824% |
+| >= 30% | 96 | 0.313% |
+| >= 50% | 14 | 0.046% |
+
+#### C. Isolation Forest
+
+The model used 30,718 daytime records and flagged 308 (1.00%), matching the configured contamination assumption of 0.01. Among the flagged records, 59 had zero AC power, 9 had non-zero AC power below half the daytime median AC/irradiance ratio, and 240 were in other categories. A total of 134 flagged records were above the 95th percentile of irradiation. There were 61 records also flagged by a strict rule-based detector.
+
+| Contamination setting | Records flagged | Jaccard overlap with 1% run | Rule-based flags also flagged |
+| ---: | ---: | ---: | ---: |
+| 0.005 | 153 | 0.50 | 23.3% |
+| 0.01 | 308 | 1.00 | 40.7% |
+| 0.02 | 615 | 0.50 | 45.3% |
+| 0.05 | 1,536 | 0.20 | 50.0% |
+
+In a chronological stability check, a model fitted before 2020-06-07 flagged 1.00% of its training records and 2.31% of later records. This is a difference in flag rate, not a measured accuracy score.
+
+### What these results say about model performance
+
+The Stage 3 results are **not sufficient to establish that Isolation Forest successfully detects equipment faults**. The dataset has no verified fault labels, so precision, recall, F1, and false-alarm rate cannot be calculated. The 308 flagged records are largely determined by the 1% contamination setting; the 61-record overlap with rule-based detections shows partial agreement, not correctness. The later-period 2.31% flag rate may indicate a distribution shift, but it does not prove failures or measure predictive accuracy.
+
+A stronger evaluation needs reviewed events or maintenance/alarm labels, followed by a time-based validation and metrics such as precision, recall, F1, and a precision-recall curve. The synthetic demo can check that the pipeline runs and responds to injected patterns, but it cannot establish performance on real PV operations.
+
+The Stage 2 regression metrics above do measure errors on a held-out split, but the split is shuffled across timestamps. They are useful baseline results; they are not enough to claim reliable future forecasting. A chronological holdout, and ideally validation on a separate plant or time period, is needed.
+
 ### Interpretation and limitations
 
 An anomaly means an observation that is unusual under a rule or relative to the data distribution. It is **not a confirmed equipment fault**: the dataset has no fault labels, maintenance records, or alarm logs.
@@ -105,7 +156,7 @@ An anomaly means an observation that is unusual under a rule or relative to the 
 - The irradiance and power-drop thresholds are documented heuristics, not values calibrated against labelled events.
 - Isolation Forest's contamination setting (default 1%) is an assumption; the model flags a proportion based on this setting.
 - A flagged record may reflect a measurement or logging issue, curtailment, shading, or normal operating conditions.
-- The Stage 3 outputs have not been generated from the real dataset in this repository; run the script to produce case-specific results.
+- The results above represent one reported run. Re-run the script after changing the data or analysis code.
 
 ## Methods
 
@@ -120,7 +171,7 @@ The inverter comparison is descriptive; average AC output alone does not establi
 
 - **Stage 1 — Data analysis:** included
 - **Stage 2 — Baseline prediction:** included
-- **Stage 3 — Operational anomaly detection:** implementation included; run it with the dataset to generate results
+- **Stage 3 — Operational anomaly detection:** implementation included; one real-dataset run is documented above
 - **Dashboard and real-time prediction:** future work
 
 ## Author
