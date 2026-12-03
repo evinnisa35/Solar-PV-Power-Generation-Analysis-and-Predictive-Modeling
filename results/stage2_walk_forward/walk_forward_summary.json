@@ -48,7 +48,7 @@
       "train_rows": 25424,
       "test_rows": 13978,
       "mae": 23.115798756078828,
-      "rmse": 49.433181982694244,
+      "rmse": 49.43318198269424,
       "r2": 0.9847652816527332
     },
     {
@@ -126,7 +126,7 @@
       "train_rows": 54034,
       "test_rows": 14740,
       "mae": 18.471640879471693,
-      "rmse": 52.87841802437683,
+      "rmse": 52.87841802437682,
       "r2": 0.9783373595420315
     }
   ],
@@ -149,10 +149,23 @@
       "model": "Random Forest",
       "test_rows": 43350,
       "mae": 22.552144128836815,
-      "rmse": 59.46388382160713,
+      "rmse": 59.46388382160712,
       "r2": 0.9765660769491864
     }
   ],
+  "error_analysis": {
+    "model": "Random Forest",
+    "out_of_fold_rows": 43350,
+    "irradiance_bins": [
+      "<0.02",
+      "0.02-0.10",
+      "0.10-0.30",
+      "0.30-0.60",
+      "0.60-1.00",
+      ">1.00"
+    ],
+    "error_sign": "prediction minus actual; positive means overprediction"
+  },
   "method": "Expanding training window; each test fold contains later complete calendar dates; test folds are disjoint.",
   "scope": "Same plant and inverter population; this does not measure transfer to another plant or season."
 }
