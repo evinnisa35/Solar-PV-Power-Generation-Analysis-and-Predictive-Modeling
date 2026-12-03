@@ -231,6 +231,12 @@ An anomaly means an observation that is unusual under a rule or relative to the 
 
 The inverter comparison is descriptive; average AC output alone does not establish inverter efficiency because operating conditions and system characteristics also affect output.
 
+## Project completion and scope
+
+The project is complete for the supplied dataset and its current scope: exploratory generation analysis, chronological regression evaluation, walk-forward error analysis, and unsupervised anomaly exploration are documented.
+
+**Stage 3 is exploratory anomaly detection, not validated fault detection.** The dataset contains no verified fault labels, alarm history, or maintenance records. Therefore, the flagged observations cannot be confirmed as real equipment failures, and fault-detection precision or recall cannot be measured. The Stage 2 metrics measure prediction error on later records from this same plant and period; they do not establish performance on other seasons or plants.
+
 ## Project status
 
 - **Stage 1 — Data analysis:** included
