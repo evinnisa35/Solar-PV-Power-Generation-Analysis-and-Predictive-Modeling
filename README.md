@@ -20,6 +20,14 @@ The original analysis reports 68,774 merged observations and these model metrics
 
 These are the results recorded for the original shuffled experiment, not a guarantee of performance on new plants or future time periods. Nearby timestamps can appear in both parts of a shuffled split, so those values may overstate future forecasting performance.
 
+### Random Forest error breakdown
+
+I also inspected the walk-forward predictions by inverter, hour, and irradiation. The largest errors occur in higher-irradiance conditions: MAE rises from 19.43 at irradiance 0.10–0.30 to 75.68 at 0.60–1.00, and 107.98 above 1.00. There are 484 records above 1.00, so interpret that group's score cautiously. The model tends to underpredict in most productive irradiance ranges (negative mean error).
+
+By inverter, INV_01 and INV_12 have the highest MAE (35.28 and 35.82); these two also show positive mean errors, meaning overprediction on average. Across hours, the largest MAE is around noon (85.61 at 12:00) and 11:00 (77.13), while nighttime errors are zero because actual and predicted AC output are zero. These are patterns in this dataset, not evidence of inverter faults.
+
+Detailed summaries: [by inverter](results/stage2_walk_forward/random_forest_errors_by_inverter.csv), [by hour](results/stage2_walk_forward/random_forest_errors_by_hour.csv), and [by irradiance band](results/stage2_walk_forward/random_forest_errors_by_irradiance.csv). Re-running `python src/walk_forward_validation.py` regenerates these breakdowns.
+
 ### Expanding-window walk-forward backtest
 
 To check whether the chronological result holds across several future windows, [walk_forward_validation.py](src/walk_forward_validation.py) uses an expanding training window and three disjoint, seven-day test folds. Its combined out-of-fold results cover 43,350 records:
