@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620"><rect width="100%" height="100%" fill="#fff"/><style>text{font-family:Arial,sans-serif;fill:#172b4d} .muted{fill:#5e6c84} .grid{stroke:#dfe3e8;stroke-width:1} .axis{stroke:#7a869a;stroke-width:1}</style><text x="54" y="42" font-size="25" font-weight="700">High-irradiance zero-AC records by inverter</text><text x="54" y="70" font-size="14" class="muted">Real merged data • AC_POWER = 0 and IRRADIATION ≥ 0.10 • 63 records</text>
+<line x1="95" y1="522.0" x2="995" y2="522.0" class="grid"/>
+<text x="83.0" y="526.0" font-size="11" text-anchor="end" class="muted">0</text>
+<line x1="95" y1="440.0" x2="995" y2="440.0" class="grid"/>
+<text x="83.0" y="444.0" font-size="11" text-anchor="end" class="muted">4</text>
+<line x1="95" y1="358.0" x2="995" y2="358.0" class="grid"/>
+<text x="83.0" y="362.0" font-size="11" text-anchor="end" class="muted">8</text>
+<line x1="95" y1="276.0" x2="995" y2="276.0" class="grid"/>
+<text x="83.0" y="280.0" font-size="11" text-anchor="end" class="muted">12</text>
+<line x1="95" y1="194.0" x2="995" y2="194.0" class="grid"/>
+<text x="83.0" y="198.0" font-size="11" text-anchor="end" class="muted">16</text>
+<line x1="95" y1="112.0" x2="995" y2="112.0" class="grid"/>
+<text x="83.0" y="116.0" font-size="11" text-anchor="end" class="muted">20</text>
+<rect x="95.0" y="132.5" width="34.2" height="389.5" fill="#c9372c" rx="3"/>
+<text x="112.1" y="125.5" font-size="11" text-anchor="middle" font-weight="700">19</text>
+<text x="112.1" y="542" font-size="10" text-anchor="end" transform="rotate(-55 112.1 542)" class="muted">INV_01</text>
+<rect x="136.2" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="153.3" y="542" font-size="10" text-anchor="end" transform="rotate(-55 153.3 542)" class="muted">INV_02</text>
+<rect x="177.5" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="194.6" y="542" font-size="10" text-anchor="end" transform="rotate(-55 194.6 542)" class="muted">INV_03</text>
+<rect x="218.7" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="235.8" y="542" font-size="10" text-anchor="end" transform="rotate(-55 235.8 542)" class="muted">INV_04</text>
+<rect x="259.9" y="460.5" width="34.2" height="61.5" fill="#c9372c" rx="3"/>
+<text x="277.0" y="453.5" font-size="11" text-anchor="middle" font-weight="700">3</text>
+<text x="277.0" y="542" font-size="10" text-anchor="end" transform="rotate(-55 277.0 542)" class="muted">INV_05</text>
+<rect x="301.1" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="318.2" y="542" font-size="10" text-anchor="end" transform="rotate(-55 318.2 542)" class="muted">INV_06</text>
+<rect x="342.4" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="359.5" y="542" font-size="10" text-anchor="end" transform="rotate(-55 359.5 542)" class="muted">INV_07</text>
+<rect x="383.6" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="400.7" y="542" font-size="10" text-anchor="end" transform="rotate(-55 400.7 542)" class="muted">INV_08</text>
+<rect x="424.8" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="441.9" y="542" font-size="10" text-anchor="end" transform="rotate(-55 441.9 542)" class="muted">INV_09</text>
+<rect x="466.0" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="483.2" y="542" font-size="10" text-anchor="end" transform="rotate(-55 483.2 542)" class="muted">INV_10</text>
+<rect x="507.3" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="524.4" y="542" font-size="10" text-anchor="end" transform="rotate(-55 524.4 542)" class="muted">INV_11</text>
+<rect x="548.5" y="112.0" width="34.2" height="410.0" fill="#c9372c" rx="3"/>
+<text x="565.6" y="105.0" font-size="11" text-anchor="middle" font-weight="700">20</text>
+<text x="565.6" y="542" font-size="10" text-anchor="end" transform="rotate(-55 565.6 542)" class="muted">INV_12</text>
+<rect x="589.7" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="606.8" y="542" font-size="10" text-anchor="end" transform="rotate(-55 606.8 542)" class="muted">INV_13</text>
+<rect x="631.0" y="501.5" width="34.2" height="20.5" fill="#c9372c" rx="3"/>
+<text x="648.1" y="494.5" font-size="11" text-anchor="middle" font-weight="700">1</text>
+<text x="648.1" y="542" font-size="10" text-anchor="end" transform="rotate(-55 648.1 542)" class="muted">INV_14</text>
+<rect x="672.2" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="689.3" y="542" font-size="10" text-anchor="end" transform="rotate(-55 689.3 542)" class="muted">INV_15</text>
+<rect x="713.4" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="730.5" y="542" font-size="10" text-anchor="end" transform="rotate(-55 730.5 542)" class="muted">INV_16</text>
+<rect x="754.6" y="460.5" width="34.2" height="61.5" fill="#c9372c" rx="3"/>
+<text x="771.8" y="453.5" font-size="11" text-anchor="middle" font-weight="700">3</text>
+<text x="771.8" y="542" font-size="10" text-anchor="end" transform="rotate(-55 771.8 542)" class="muted">INV_17</text>
+<rect x="795.9" y="522.0" width="34.2" height="0.0" fill="#dfe3e8" rx="3"/>
+<text x="813.0" y="542" font-size="10" text-anchor="end" transform="rotate(-55 813.0 542)" class="muted">INV_18</text>
+<rect x="837.1" y="419.5" width="34.2" height="102.5" fill="#c9372c" rx="3"/>
+<text x="854.2" y="412.5" font-size="11" text-anchor="middle" font-weight="700">5</text>
+<text x="854.2" y="542" font-size="10" text-anchor="end" transform="rotate(-55 854.2 542)" class="muted">INV_19</text>
+<rect x="878.3" y="378.5" width="34.2" height="143.5" fill="#c9372c" rx="3"/>
+<text x="895.4" y="371.5" font-size="11" text-anchor="middle" font-weight="700">7</text>
+<text x="895.4" y="542" font-size="10" text-anchor="end" transform="rotate(-55 895.4 542)" class="muted">INV_20</text>
+<rect x="919.5" y="460.5" width="34.2" height="61.5" fill="#c9372c" rx="3"/>
+<text x="936.7" y="453.5" font-size="11" text-anchor="middle" font-weight="700">3</text>
+<text x="936.7" y="542" font-size="10" text-anchor="end" transform="rotate(-55 936.7 542)" class="muted">INV_21</text>
+<rect x="960.8" y="481.0" width="34.2" height="41.0" fill="#c9372c" rx="3"/>
+<text x="977.9" y="474.0" font-size="11" text-anchor="middle" font-weight="700">2</text>
+<text x="977.9" y="542" font-size="10" text-anchor="end" transform="rotate(-55 977.9 542)" class="muted">INV_22</text>
+<text x="545.0" y="590.0" font-size="13" text-anchor="middle" >Anonymised inverter</text>
+<text x="24.0" y="317.0" font-size="13" text-anchor="middle" transform="rotate(-90 24 317.0)">Records</text>
+</svg>
+
