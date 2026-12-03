@@ -20,6 +20,23 @@ The original analysis reports 68,774 merged observations and these model metrics
 
 These are the results recorded for the original shuffled experiment, not a guarantee of performance on new plants or future time periods. Nearby timestamps can appear in both parts of a shuffled split, so those values may overstate future forecasting performance.
 
+### Expanding-window walk-forward backtest
+
+To check whether the chronological result holds across several future windows, [walk_forward_validation.py](src/walk_forward_validation.py) uses an expanding training window and three disjoint, seven-day test folds. Its combined out-of-fold results cover 43,350 records:
+
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Linear Regression | 30.18 | 63.57 | 0.9732 |
+| Random Forest | 22.55 | 59.46 | 0.9766 |
+
+Random Forest again has lower error across these folds. The folds are from the same plant and the same short May–June 2020 dataset, so this still does not establish performance on a new plant or season. Per-fold results and the complete configuration are in [fold metrics](results/stage2_walk_forward/walk_forward_fold_metrics.csv), [aggregate metrics](results/stage2_walk_forward/walk_forward_aggregate_metrics.csv), and [summary](results/stage2_walk_forward/walk_forward_summary.json).
+
+Run the backtest with the same CSVs in `data/`:
+
+```bash
+python src/walk_forward_validation.py
+```
+
 ### Chronological Stage 2 validation
 
 [temporal_validation.py](src/temporal_validation.py) holds out complete calendar dates: it trains on 2020-05-15 through 2020-06-06 and evaluates on the later period, 2020-06-07 through 2020-06-17. This keeps every timestamp date entirely on one side of the split.
