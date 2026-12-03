@@ -18,7 +18,19 @@ The original analysis reports 68,774 merged observations and these model metrics
 | Linear Regression | 26.33 | 55.36 | 0.9801 |
 | Random Forest | 16.37 | 45.67 | 0.9865 |
 
-These are the results recorded for that experiment, not a guarantee of performance on new plants or future time periods. Stage 2 uses a shuffled 80/20 train-test split with `random_state=42`; nearby timestamps can appear in both sets, so this evaluation may overstate forecasting performance. A chronological or plant-based split would be a stronger next validation step.
+These are the results recorded for the original shuffled experiment, not a guarantee of performance on new plants or future time periods. Nearby timestamps can appear in both parts of a shuffled split, so those values may overstate future forecasting performance.
+
+### Chronological Stage 2 validation
+
+[temporal_validation.py](src/temporal_validation.py) holds out complete calendar dates: it trains on 2020-05-15 through 2020-06-06 and evaluates on the later period, 2020-06-07 through 2020-06-17. This keeps every timestamp date entirely on one side of the split.
+
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Training-mean baseline | 334.97 | 379.66 | -0.0056 |
+| Linear Regression | 27.97 | 69.92 | 0.9659 |
+| Random Forest | 24.45 | 69.54 | 0.9663 |
+
+On this same-plant future-period holdout, Random Forest has the lowest error, with about 12.6% lower MAE than Linear Regression. This is evidence of useful prediction on this time period, not proof of performance on another plant or season. The train and test contain 45,586 and 23,188 merged rows respectively. Reproducible outputs are [the metrics CSV](results/stage2_temporal/temporal_validation_metrics.csv) and [the split summary](results/stage2_temporal/temporal_validation_summary.json).
 
 ## Analysis figures
 
@@ -57,9 +69,10 @@ Activate the virtual environment, then install dependencies and run from the rep
 ```bash
 python -m pip install -r requirements.txt
 python src/analysis.py
+python src/temporal_validation.py
 ```
 
-The Stage 2 script reads `data/Generation.csv` and `data/Weather.csv`, then writes plots into `figures/`.
+The Stage 2 script reads `data/Generation.csv` and `data/Weather.csv`, then writes plots into `figures/`. The chronological validation script reads the same files and writes its CSV and JSON outputs to `results/stage2_temporal/`.
 
 ## Stage 3: Operational anomaly detection
 
@@ -86,6 +99,32 @@ For the Stage 2 filenames instead, use:
 ```bash
 python src/anomaly_detection.py --generation Generation.csv --weather Weather.csv
 ```
+
+### Real-data SVG charts and review set
+
+The following charts were generated from the supplied real CSV files and committed to this repository. The Isolation Forest chart shows every flagged daytime record and a reproducible sample of unflagged records for readability.
+
+![High-irradiance zero-AC records by inverter](figures/anomaly_detection/real_zero_ac_by_inverter.svg)
+
+![Stage 3 event counts over time](figures/anomaly_detection/real_events_by_date.svg)
+
+![Isolation Forest flags on real daytime records](figures/anomaly_detection/real_isolation_forest_scatter.svg)
+
+[stage3_svg_charts.py](src/stage3_svg_charts.py) recreates these SVGs and the [63-row high-irradiance zero-AC review sheet](results/anomaly_detection/high_irradiance_zero_ac_review.csv). The sheet includes event context and blank expert-review columns; no fault labels have been inferred.
+
+Run the full Stage 3 analysis and refresh its standard figures and summaries:
+
+```bash
+python src/anomaly_detection.py --generation Generation.csv --weather Weather.csv
+```
+
+Refresh the lightweight real-data SVG charts and review sheet:
+
+```bash
+python src/stage3_svg_charts.py --generation Generation.csv --weather Weather.csv
+```
+
+Both commands read the files from `data/`. Their thresholds and Isolation Forest settings are documented in the scripts and this README.
 
 ### Synthetic smoke-test data
 
