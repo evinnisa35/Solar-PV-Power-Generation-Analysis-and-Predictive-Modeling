@@ -1,0 +1,158 @@
+{
+  "merge_rows": 68774,
+  "unique_dates": 34,
+  "initial_train_fraction": 0.4,
+  "folds": 3,
+  "features": [
+    "AMBIENT_TEMPERATURE",
+    "MODULE_TEMPERATURE",
+    "IRRADIATION",
+    "MONTH",
+    "DAY_OF_YEAR",
+    "HOUR"
+  ],
+  "fold_metrics": [
+    {
+      "fold": 1,
+      "model": "Train mean baseline",
+      "train_start": "2020-05-15",
+      "train_end": "2020-05-27",
+      "test_start": "2020-05-28",
+      "test_end": "2020-06-03",
+      "train_rows": 25424,
+      "test_rows": 13978,
+      "mae": 347.8907183437198,
+      "rmse": 400.5034112144339,
+      "r2": -2.2416525227386686e-05
+    },
+    {
+      "fold": 1,
+      "model": "Linear Regression",
+      "train_start": "2020-05-15",
+      "train_end": "2020-05-27",
+      "test_start": "2020-05-28",
+      "test_end": "2020-06-03",
+      "train_rows": 25424,
+      "test_rows": 13978,
+      "mae": 32.55022422995606,
+      "rmse": 54.944811680759464,
+      "r2": 0.9811786541650219
+    },
+    {
+      "fold": 1,
+      "model": "Random Forest",
+      "train_start": "2020-05-15",
+      "train_end": "2020-05-27",
+      "test_start": "2020-05-28",
+      "test_end": "2020-06-03",
+      "train_rows": 25424,
+      "test_rows": 13978,
+      "mae": 23.115798756078828,
+      "rmse": 49.433181982694244,
+      "r2": 0.9847652816527332
+    },
+    {
+      "fold": 2,
+      "model": "Train mean baseline",
+      "train_start": "2020-05-15",
+      "train_end": "2020-06-03",
+      "test_start": "2020-06-04",
+      "test_end": "2020-06-10",
+      "train_rows": 39402,
+      "test_rows": 14632,
+      "mae": 352.23532799320134,
+      "rmse": 403.1780508337878,
+      "r2": -1.2545194557844752e-05
+    },
+    {
+      "fold": 2,
+      "model": "Linear Regression",
+      "train_start": "2020-05-15",
+      "train_end": "2020-06-03",
+      "test_start": "2020-06-04",
+      "test_end": "2020-06-10",
+      "train_rows": 39402,
+      "test_rows": 14632,
+      "mae": 31.408110723028614,
+      "rmse": 75.54702338416085,
+      "r2": 0.9648887410901862
+    },
+    {
+      "fold": 2,
+      "model": "Random Forest",
+      "train_start": "2020-05-15",
+      "train_end": "2020-06-03",
+      "test_start": "2020-06-04",
+      "test_end": "2020-06-10",
+      "train_rows": 39402,
+      "test_rows": 14632,
+      "mae": 26.124304702651276,
+      "rmse": 72.97076065214046,
+      "r2": 0.967242599298252
+    },
+    {
+      "fold": 3,
+      "model": "Train mean baseline",
+      "train_start": "2020-05-15",
+      "train_end": "2020-06-10",
+      "test_start": "2020-06-11",
+      "test_end": "2020-06-17",
+      "train_rows": 54034,
+      "test_rows": 14740,
+      "mae": 323.12007193062203,
+      "rmse": 361.95281914207203,
+      "r2": -0.014982165468503172
+    },
+    {
+      "fold": 3,
+      "model": "Linear Regression",
+      "train_start": "2020-05-15",
+      "train_end": "2020-06-10",
+      "test_start": "2020-06-11",
+      "test_end": "2020-06-17",
+      "train_rows": 54034,
+      "test_rows": 14740,
+      "mae": 26.724290951862855,
+      "rmse": 57.95151244432513,
+      "r2": 0.9739813934515099
+    },
+    {
+      "fold": 3,
+      "model": "Random Forest",
+      "train_start": "2020-05-15",
+      "train_end": "2020-06-10",
+      "test_start": "2020-06-11",
+      "test_end": "2020-06-17",
+      "train_rows": 54034,
+      "test_rows": 14740,
+      "mae": 18.471640879471693,
+      "rmse": 52.87841802437683,
+      "r2": 0.9783373595420315
+    }
+  ],
+  "aggregate_out_of_fold_metrics": [
+    {
+      "model": "Train mean baseline",
+      "test_rows": 43350,
+      "mae": 340.9345707142424,
+      "rmse": 388.7597987897751,
+      "r2": -0.0016157713668041307
+    },
+    {
+      "model": "Linear Regression",
+      "test_rows": 43350,
+      "mae": 30.18377298768486,
+      "rmse": 63.57498549334309,
+      "r2": 0.9732138068307024
+    },
+    {
+      "model": "Random Forest",
+      "test_rows": 43350,
+      "mae": 22.552144128836815,
+      "rmse": 59.46388382160713,
+      "r2": 0.9765660769491864
+    }
+  ],
+  "method": "Expanding training window; each test fold contains later complete calendar dates; test folds are disjoint.",
+  "scope": "Same plant and inverter population; this does not measure transfer to another plant or season."
+}
