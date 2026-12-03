@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620"><rect width="100%" height="100%" fill="#fff"/><style>text{font-family:Arial,sans-serif;fill:#172b4d} .muted{fill:#5e6c84} .grid{stroke:#dfe3e8;stroke-width:1} .axis{stroke:#7a869a;stroke-width:1}</style><text x="54" y="42" font-size="25" font-weight="700">Stage 3 event counts over time</text><text x="54" y="70" font-size="14" class="muted">Daily record counts from the real data • categories overlap; events are not confirmed faults</text>
+<line x1="80" y1="505.0" x2="1030" y2="505.0" class="grid"/>
+<text x="70.0" y="509.0" font-size="11" text-anchor="end" class="muted">0</text>
+<line x1="80" y1="424.8" x2="1030" y2="424.8" class="grid"/>
+<text x="70.0" y="428.8" font-size="11" text-anchor="end" class="muted">20</text>
+<line x1="80" y1="344.6" x2="1030" y2="344.6" class="grid"/>
+<text x="70.0" y="348.6" font-size="11" text-anchor="end" class="muted">40</text>
+<line x1="80" y1="264.4" x2="1030" y2="264.4" class="grid"/>
+<text x="70.0" y="268.4" font-size="11" text-anchor="end" class="muted">60</text>
+<line x1="80" y1="184.2" x2="1030" y2="184.2" class="grid"/>
+<text x="70.0" y="188.2" font-size="11" text-anchor="end" class="muted">80</text>
+<rect x="83.8" y="208.2" width="6.1" height="296.8" fill="#4c9aff"/>
+<rect x="90.9" y="497.0" width="6.1" height="8.0" fill="#c9372c"/>
+<rect x="98.0" y="501.0" width="6.1" height="4.0" fill="#ff991f"/>
+<text x="94.0" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 94.0 528)" class="muted">15 May</text>
+<rect x="111.8" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="118.8" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="125.9" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="139.7" y="248.3" width="6.1" height="256.7" fill="#4c9aff"/>
+<rect x="146.8" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="153.8" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="167.7" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="174.7" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="181.8" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<text x="177.8" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 177.8 528)" class="muted">18 May</text>
+<rect x="195.6" y="120.0" width="6.1" height="385.0" fill="#4c9aff"/>
+<rect x="202.7" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="209.7" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="223.5" y="324.5" width="6.1" height="180.5" fill="#4c9aff"/>
+<rect x="230.6" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="237.7" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="251.5" y="440.8" width="6.1" height="64.2" fill="#4c9aff"/>
+<rect x="258.5" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="265.6" y="436.8" width="6.1" height="68.2" fill="#ff991f"/>
+<text x="261.6" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 261.6 528)" class="muted">21 May</text>
+<rect x="279.4" y="288.4" width="6.1" height="216.6" fill="#4c9aff"/>
+<rect x="286.5" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="293.6" y="501.0" width="6.1" height="4.0" fill="#ff991f"/>
+<rect x="307.4" y="416.8" width="6.1" height="88.2" fill="#4c9aff"/>
+<rect x="314.4" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="321.5" y="497.0" width="6.1" height="8.0" fill="#ff991f"/>
+<rect x="335.3" y="320.5" width="6.1" height="184.5" fill="#4c9aff"/>
+<rect x="342.4" y="501.0" width="6.1" height="4.0" fill="#c9372c"/>
+<rect x="349.4" y="448.9" width="6.1" height="56.1" fill="#ff991f"/>
+<text x="345.4" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 345.4 528)" class="muted">24 May</text>
+<rect x="363.2" y="372.7" width="6.1" height="132.3" fill="#4c9aff"/>
+<rect x="370.3" y="501.0" width="6.1" height="4.0" fill="#c9372c"/>
+<rect x="377.4" y="501.0" width="6.1" height="4.0" fill="#ff991f"/>
+<rect x="391.2" y="236.3" width="6.1" height="268.7" fill="#4c9aff"/>
+<rect x="398.2" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="405.3" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="419.1" y="268.4" width="6.1" height="236.6" fill="#4c9aff"/>
+<rect x="426.2" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="433.3" y="460.9" width="6.1" height="44.1" fill="#ff991f"/>
+<text x="429.3" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 429.3 528)" class="muted">27 May</text>
+<rect x="447.1" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="454.1" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="461.2" y="484.9" width="6.1" height="20.1" fill="#ff991f"/>
+<rect x="475.0" y="480.9" width="6.1" height="24.1" fill="#4c9aff"/>
+<rect x="482.1" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="489.1" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="502.9" y="416.8" width="6.1" height="88.2" fill="#4c9aff"/>
+<rect x="510.0" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="517.1" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<text x="513.1" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 513.1 528)" class="muted">30 May</text>
+<rect x="530.9" y="416.8" width="6.1" height="88.2" fill="#4c9aff"/>
+<rect x="538.0" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="545.0" y="493.0" width="6.1" height="12.0" fill="#ff991f"/>
+<rect x="558.8" y="416.8" width="6.1" height="88.2" fill="#4c9aff"/>
+<rect x="565.9" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="573.0" y="489.0" width="6.1" height="16.0" fill="#ff991f"/>
+<rect x="586.8" y="360.6" width="6.1" height="144.4" fill="#4c9aff"/>
+<rect x="593.8" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="600.9" y="501.0" width="6.1" height="4.0" fill="#ff991f"/>
+<text x="596.9" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 596.9 528)" class="muted">02 Jun</text>
+<rect x="614.7" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="621.8" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="628.8" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="642.7" y="416.8" width="6.1" height="88.2" fill="#4c9aff"/>
+<rect x="649.7" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="656.8" y="493.0" width="6.1" height="12.0" fill="#ff991f"/>
+<rect x="670.6" y="356.6" width="6.1" height="148.4" fill="#4c9aff"/>
+<rect x="677.7" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="684.7" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<text x="680.7" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 680.7 528)" class="muted">05 Jun</text>
+<rect x="698.5" y="376.7" width="6.1" height="128.3" fill="#4c9aff"/>
+<rect x="705.6" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="712.7" y="444.8" width="6.1" height="60.2" fill="#ff991f"/>
+<rect x="726.5" y="196.2" width="6.1" height="308.8" fill="#4c9aff"/>
+<rect x="733.5" y="376.7" width="6.1" height="128.3" fill="#c9372c"/>
+<rect x="740.6" y="460.9" width="6.1" height="44.1" fill="#ff991f"/>
+<rect x="754.4" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="761.5" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="768.6" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<text x="764.6" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 764.6 528)" class="muted">08 Jun</text>
+<rect x="782.4" y="324.5" width="6.1" height="180.5" fill="#4c9aff"/>
+<rect x="789.4" y="501.0" width="6.1" height="4.0" fill="#c9372c"/>
+<rect x="796.5" y="501.0" width="6.1" height="4.0" fill="#ff991f"/>
+<rect x="810.3" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="817.4" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="824.4" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="838.2" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="845.3" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="852.4" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<text x="848.4" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 848.4 528)" class="muted">11 Jun</text>
+<rect x="866.2" y="240.3" width="6.1" height="264.7" fill="#4c9aff"/>
+<rect x="873.2" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="880.3" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="894.1" y="328.5" width="6.1" height="176.5" fill="#4c9aff"/>
+<rect x="901.2" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="908.3" y="497.0" width="6.1" height="8.0" fill="#ff991f"/>
+<rect x="922.1" y="232.3" width="6.1" height="272.7" fill="#4c9aff"/>
+<rect x="929.1" y="408.8" width="6.1" height="96.2" fill="#c9372c"/>
+<rect x="936.2" y="497.0" width="6.1" height="8.0" fill="#ff991f"/>
+<text x="932.2" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 932.2 528)" class="muted">14 Jun</text>
+<rect x="950.0" y="236.3" width="6.1" height="268.7" fill="#4c9aff"/>
+<rect x="957.1" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="964.1" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="977.9" y="256.4" width="6.1" height="248.6" fill="#4c9aff"/>
+<rect x="985.0" y="497.0" width="6.1" height="8.0" fill="#c9372c"/>
+<rect x="992.1" y="505.0" width="6.1" height="0.0" fill="#ff991f"/>
+<rect x="1005.9" y="340.6" width="6.1" height="164.4" fill="#4c9aff"/>
+<rect x="1013.0" y="505.0" width="6.1" height="0.0" fill="#c9372c"/>
+<rect x="1020.0" y="497.0" width="6.1" height="8.0" fill="#ff991f"/>
+<text x="1016.0" y="528.0" font-size="10" text-anchor="end" transform="rotate(-45 1016.0 528)" class="muted">17 Jun</text>
+<rect x="80" y="84" width="12" height="12" fill="#4c9aff"/>
+<text x="98.0" y="96.0" font-size="12" text-anchor="start" >AC=0, irradiance > 0</text>
+<rect x="340" y="84" width="12" height="12" fill="#c9372c"/>
+<text x="358.0" y="96.0" font-size="12" text-anchor="start" >AC=0, irradiance ≥ 0.10</text>
+<rect x="600" y="84" width="12" height="12" fill="#ff991f"/>
+<text x="618.0" y="96.0" font-size="12" text-anchor="start" >Sudden AC drop ≥ 30%</text>
+<text x="555.0" y="590.0" font-size="13" text-anchor="middle" >Date</text>
+<text x="22.0" y="312.5" font-size="13" text-anchor="middle" transform="rotate(-90 22 312.5)">Records</text>
+</svg>
+
